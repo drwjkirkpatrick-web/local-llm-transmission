@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "source": "jetson-llm-benchmark (20 models, 10 categories, 2026-08-18)",
+  "hardware": "NVIDIA Jetson Nano 8GB, llama.cpp CUDA, -ngl 99 -fa on",
+  "strategy": "tiered: fast (interactive), quality (batch), trivial (quick answers)",
+  "categories": {
+    "python_code": {
+      "desc": "Python code generation, scripting, data processing",
+      "keywords": ["python", "def ", "import ", "class ", "pip", "django", "flask", "pandas", "numpy", "async", "await", "lambda", "list comprehension", "decorator"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 9,  "speed": 24.9, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "deepseek-r1-qwen-7b",    "display": "DeepSeek R1 7B",   "quality": 10, "speed": 6.5,  "size_gb": 2.80, "path": "deepseek-r1-qwen-7b.gguf","params": "7.62B","quant": "Q2_K", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 8,  "speed": 38.1, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "html_css": {
+      "desc": "HTML/CSS web pages, frontend, responsive design",
+      "keywords": ["html", "css", "flexbox", "grid", "responsive", "web page", "website", "div", "span", "viewport", "media query", "bootstrap", "tailwind", "frontend"],
+      "fast":       {"model": "granite3.2:2b",          "display": "Granite 3.2 2B",   "quality": 9,  "speed": 26.9, "size_gb": 1.44, "path": "granite3.2-2b.gguf",     "params": "2.63B","quant": "Q4_K_M"},
+      "quality":    {"model": "deepseek-r1-qwen-1.5b",  "display": "DeepSeek R1 1.5B", "quality": 10, "speed": 7.1,  "size_gb": 1.12, "path": "deepseek-r1-qwen-1.5b.gguf","params":"1.5B","quant": "Q4_K_M", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 8,  "speed": 38.1, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "c_system": {
+      "desc": "C system programming, embedded, pointers, threads",
+      "keywords": ["c program", "malloc", "free", "pointer", "struct", "pthread", "thread-safe", "gcc", "make", "header file", "#include", "typedef", "errno", "syscall"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 9,  "speed": 25.0, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "deepseek-r1-qwen-1.5b",  "display": "DeepSeek R1 1.5B", "quality": 10, "speed": 10.0, "size_gb": 1.12, "path": "deepseek-r1-qwen-1.5b.gguf","params":"1.5B","quant": "Q4_K_M", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 7,  "speed": 38.1, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "basic_retro": {
+      "desc": "BASIC, retro computing, line-numbered programs",
+      "keywords": ["basic", "trs-80", "commodore", "apple ii", "line number", "goto", "gosub", "print", "input", "rem", "pet basic", "gwbasic", "qbasic"],
+      "fast":       {"model": "granite3.2:2b",          "display": "Granite 3.2 2B",   "quality": 8,  "speed": 27.0, "size_gb": 1.44, "path": "granite3.2-2b.gguf",     "params": "2.63B","quant": "Q4_K_M"},
+      "quality":    {"model": "deepseek-r1-qwen-7b",    "display": "DeepSeek R1 7B",   "quality": 10, "speed": 6.9,  "size_gb": 2.80, "path": "deepseek-r1-qwen-7b.gguf","params": "7.62B","quant": "Q2_K", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 7,  "speed": 38.1, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "julia_numeric": {
+      "desc": "Julia, numerical computing, scientific computing",
+      "keywords": ["julia", "function newton", "derivative", "newton-raphson", "numerical", "scientific computing", "julia lang", "using ", "jupyter", "plotly"],
+      "fast":       {"model": "granite3.2:2b",          "display": "Granite 3.2 2B",   "quality": 9,  "speed": 27.0, "size_gb": 1.44, "path": "granite3.2-2b.gguf",     "params": "2.63B","quant": "Q4_K_M"},
+      "quality":    {"model": "deepseek-r1-qwen-7b",    "display": "DeepSeek R1 7B",   "quality": 10, "speed": 7.1,  "size_gb": 2.80, "path": "deepseek-r1-qwen-7b.gguf","params": "7.62B","quant": "Q2_K", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 7,  "speed": 38.2, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "general_code": {
+      "desc": "General code generation, algorithms, data structures",
+      "keywords": ["code", "function", "algorithm", "merge sort", "binary search", "linked list", "tree", "hashmap", "recursion", "dynamic programming", "compile", "debug"],
+      "fast":       {"model": "granite3.2:2b",          "display": "Granite 3.2 2B",   "quality": 8,  "speed": 27.2, "size_gb": 1.44, "path": "granite3.2-2b.gguf",     "params": "2.63B","quant": "Q4_K_M"},
+      "quality":    {"model": "granite3.2:2b",          "display": "Granite 3.2 2B",   "quality": 8,  "speed": 27.2, "size_gb": 1.44, "path": "granite3.2-2b.gguf",     "params": "2.63B","quant": "Q4_K_M"},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 7,  "speed": 37.9, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "poetry_creative": {
+      "desc": "Poetry, meter, verse, iambic pentameter, rhyme",
+      "keywords": ["poem", "poetry", "iambic", "pentameter", "sonnet", "haiku", "verse", "rhyme", "meter", "stanza", "couplet", "lyric"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 9,  "speed": 25.1, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 9,  "speed": 25.1, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 5,  "speed": 37.9, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "prose_clinical": {
+      "desc": "Prose, clinical writing, documentation, reports, summaries",
+      "keywords": ["write", "prose", "clinical", "case", "report", "document", "summary", "patient", "diagnosis", "treatment", "article", "blog post", "essay", "documentation"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 8,  "speed": 25.2, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "deepseek-r1-qwen-7b",    "display": "DeepSeek R1 7B",   "quality": 10, "speed": 7.1,  "size_gb": 2.80, "path": "deepseek-r1-qwen-7b.gguf","params": "7.62B","quant": "Q2_K", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 6,  "speed": 38.2, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "creative_writing": {
+      "desc": "Creative writing, stories, narrative, fiction",
+      "keywords": ["story", "fiction", "narrative", "character", "plot", "scene", "dialogue", "lighthouse", "bottle", "sensory", "short story", "novel", "chapter"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 8,  "speed": 25.2, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "deepseek-r1-qwen-1.5b",  "display": "DeepSeek R1 1.5B", "quality": 9,  "speed": 13.3, "size_gb": 1.12, "path": "deepseek-r1-qwen-1.5b.gguf","params":"1.5B","quant": "Q4_K_M", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 6,  "speed": 38.2, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    },
+    "math_proof": {
+      "desc": "Math proofs, logical reasoning, algebra, induction",
+      "keywords": ["prove", "proof", "theorem", "induction", "algebra", "calculus", "equation", "sum", "integral", "derivative", "lemma", "corollary", "mathematical", "n(n+1)/2"],
+      "fast":       {"model": "gemma2:2b",              "display": "Gemma 2 2B",       "quality": 9,  "speed": 25.2, "size_gb": 1.51, "path": "gemma2-2b.gguf",         "params": "2.61B", "quant": "Q4_0"},
+      "quality":    {"model": "deepseek-r1-qwen-1.5b",  "display": "DeepSeek R1 1.5B", "quality": 10, "speed": 9.2,  "size_gb": 1.12, "path": "deepseek-r1-qwen-1.5b.gguf","params":"1.5B","quant": "Q4_K_M", "thinking": true},
+      "trivial":    {"model": "gemma3:1b",              "display": "Gemma 3 1B",       "quality": 6,  "speed": 38.2, "size_gb": 0.76, "path": "gemma3-1b.gguf",         "params": "1.0B", "quant": "Q4_K_M"}
+    }
+  }
+}
