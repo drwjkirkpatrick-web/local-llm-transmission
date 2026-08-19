@@ -2,7 +2,8 @@
 
 ![Models](https://img.shields.io/badge/Routing%20Table-10%20categories%20x%207%20models-blue)
 ![Hardware](https://img.shields.io/badge/Hardware-Jetson%20Nano%208GB-green)
-![Tests](https://img.shields.io/badge/Tests-20%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-25%20passed-brightgreen)
+![Modes](https://img.shields.io/badge/Modes-quality%20%7C%20fast%20%7C%20auto%20%7C%20mtp-orange)
 
 > A local-first LLM router that classifies prompts by task type and routes
 > each to the best local model for the job — keeping cloud token use to a
@@ -107,6 +108,15 @@ math proofs, clinical writing) and fast tier for simpler ones (HTML,
 general code, poetry, creative writing).
 Best balance for mixed workloads.
 
+### `mtp` — Maximum Throughput Priority
+Auto-switches to whichever model has the best Quality-Speed metric
+(`QS = (quality × tok/s) / 10`) for each category. This is the fastest
+setting — it picks the model that delivers the most quality-adjusted
+tokens per second. In practice this means Gemma 3 1B (38 tok/s, Q=8)
+for 9 of 10 categories and Gemma 2 2B (25 tok/s, Q=9) for poetry.
+Use when you want maximum output speed and the answer doesn't need to
+be perfect — quick drafts, rapid prototyping, bulk generation.
+
 ## Installation
 
 ```bash
@@ -141,6 +151,9 @@ python -m router.router -m fast "Create an HTML page with flexbox"
 
 # Auto mode (smart balance)
 python -m router.router -m auto "Prove by induction that sum(i) = n(n+1)/2"
+
+# MTP mode (maximum throughput — fastest setting)
+python -m router.router -m mtp "Write a Python function to sort a list"
 
 # Read prompt from stdin
 echo "Write a C thread-safe queue" | python -m router.router --stdin

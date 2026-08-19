@@ -175,5 +175,78 @@ class TestModelSelection:
             assert config.quality >= 5, f"Low quality for {cat_id}: {config.quality}"
 
 
+class TestMTPMode:
+    """Test Maximum Throughput Priority mode — auto-switches to highest QS."""
+
+    @pytest.fixture
+    def router(self):
+        return LocalLLMRouter(mode="mtp")
+
+    def test_mtp_picks_highest_qs(self, router):
+        """MTP should pick the model with the best QS = (quality × speed) / 10."""
+        config, result, tier = router.select_model(
+            "Write a Python function to sort a list"
+        )
+        # For python_code, the tiers are:
+        #   fast:     Gemma 2 2B      Q=9,  24.9 t/s → QS=22.4
+        #   quality:  DeepSeek R1 7B  Q=10, 6.5  t/s → QS=6.5
+        #   trivial:  Gemma 3 1B      Q=8,  38.1 t/s → QS=30.5  ← winner
+        expected_qs = (config.quality * config.speed) / 10
+        # Verify this is the highest QS among all tiers
+        cat = router.routing_table["categories"]["python_code"]
+        for t in ("fast", "quality", "trivial"):
+            if t in cat:
+                other_qs = (cat[t]["quality"] * cat[t]["speed"]) / 10
+                assert expected_qs >= other_qs, \
+                    f"MTP picked {tier} (QS={expected_qs}) but {t} has QS={other_qs}"
+
+    def test_mtp_is_fast(self, router):
+        """MTP should always select a fast model (>= 20 tok/s)."""
+        test_prompts = [
+            "Write a Python function with type hints",
+            "Create an HTML page with CSS flexbox",
+            "Write a C program with pthread mutex",
+            "Write a TRS-80 BASIC program with GOTO",
+            "Write a Julia function for newton-raphson",
+            "Write a function to reverse a binary tree",
+            "Write a poem in iambic pentameter",
+            "Write a clinical case writeup for a patient",
+            "Write a short story about a lighthouse",
+            "Prove by induction that sum of n integers is n(n+1)/2",
+        ]
+        for prompt in test_prompts:
+            config, result, tier = router.select_model(prompt)
+            assert config.speed >= 20.0, \
+                f"MTP picked slow model {config.display} at {config.speed} tok/s"
+
+    def test_mtp_tier_is_not_quality(self, router):
+        """MTP should rarely pick the quality tier (which is slow DeepSeek)."""
+        config, result, tier = router.select_model(
+            "Prove by induction that sum of n integers is n(n+1)/2"
+        )
+        # Math proof quality = DeepSeek R1 1.5B (Q=10, 9.2 t/s, QS=9.2)
+        # Math proof trivial = Gemma 3 1B (Q=6, 38.2 t/s, QS=22.9) ← winner
+        assert tier != "quality", \
+            f"MTP should not pick quality tier for speed (got {tier})"
+
+    def test_mtp_route_only(self, router):
+        result = router.route_only("Write a Python function")
+        assert "model" in result
+        assert result["cloud_saved"] is True
+        # MTP should report the tier it picked
+        assert result["mode"] in ("fast", "quality", "trivial")
+
+    def test_mtp_poetry_picks_gemma2(self, router):
+        """Poetry is the one category where Gemma 2 2B wins MTP (QS=22.6)."""
+        config, result, tier = router.select_model(
+            "Write a poem in strict iambic pentameter about the seasons"
+        )
+        # Poetry tiers:
+        #   fast/quality: Gemma 2 2B  Q=9, 25.1 t/s → QS=22.6  ← winner
+        #   trivial:      Gemma 3 1B  Q=5, 37.9 t/s → QS=18.9
+        assert config.model_key == "gemma2:2b"
+        assert tier in ("fast", "quality")  # both are Gemma 2 2B for poetry
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

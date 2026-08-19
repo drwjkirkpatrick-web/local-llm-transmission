@@ -144,6 +144,22 @@ class LocalLLMRouter:
             tier = "quality"
         elif mode == "fast":
             tier = "fast"
+        elif mode == "mtp":
+            # Maximum Throughput Priority: pick the tier with the best
+            # Quality-Speed metric: QS = (quality × tok/s) / 10.
+            # This auto-switches to whichever model gives the most quality-
+            # adjusted tokens per second — usually the fastest model that
+            # still produces a good answer.
+            best_qs = -1
+            tier = "fast"  # fallback
+            for t in ("fast", "quality", "trivial"):
+                if t not in cat:
+                    continue
+                m = cat[t]
+                qs = (m["quality"] * m["speed"]) / 10
+                if qs > best_qs:
+                    best_qs = qs
+                    tier = t
         elif mode == "auto":
             # Auto: use quality for complex reasoning tasks, fast for others
             complex_categories = {"math_proof", "prose_clinical", "python_code",
@@ -315,8 +331,9 @@ def main():
         description="Local LLM Transmission — route prompts to the best local model"
     )
     parser.add_argument("prompt", nargs="?", help="The prompt to process")
-    parser.add_argument("-m", "--mode", choices=["quality", "fast", "auto"],
-                        default="quality", help="Routing mode (default: quality)")
+    parser.add_argument("-m", "--mode", choices=["quality", "fast", "auto", "mtp"],
+                        default="quality", help="Routing mode (default: quality). "
+                        "mtp = Maximum Throughput Priority (best QS = quality×speed/10)")
     parser.add_argument("--route-only", action="store_true",
                         help="Show which model would be selected without running it")
     parser.add_argument("--timeout", type=int, default=300,
